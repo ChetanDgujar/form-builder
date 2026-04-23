@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #e2e8f0;
+  background:
+    radial-gradient(circle at top, rgba(15, 23, 42, 0.15), transparent 35%),
+    linear-gradient(145deg, #08111f 0%, #10203e 46%, #1d3557 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(20, 184, 166, 0.35);
+  color: #f8fafc;
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-white/20 bg-white/10 shadow-glass backdrop-blur-2xl;
+  }
+
+  .field-shell {
+    @apply w-full rounded-2xl border border-white/15 bg-slate-950/30 px-4 py-3 text-sm text-slate-50 outline-none transition duration-200 placeholder:text-slate-300/50 focus:border-lagoon/70 focus:ring-2 focus:ring-lagoon/30;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-gradient-to-r from-lagoon via-cyan-400 to-glow px-5 py-3 text-sm font-semibold text-slate-950 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-400/25;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white/15;
+  }
+}
